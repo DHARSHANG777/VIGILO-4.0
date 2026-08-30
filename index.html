@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Vigilo keeps watch on the prices that matter to you."
+    />
+    <title>Vigilo | Price watch, without the noise</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <div class="brand-mark"><span class="brand-dot"></span> vigilo</div>
+        <div class="sidebar-rule"></div>
+        <p class="eyebrow">Your watchlist</p>
+        <nav class="primary-nav">
+          <button class="nav-item active" type="button">
+            <i data-lucide="layout-grid"></i><span>Overview</span
+            ><span class="nav-count">3</span>
+          </button>
+          <button class="nav-item" type="button">
+            <i data-lucide="bell-ring"></i><span>Alerts</span
+            ><span class="nav-count alert-count">1</span>
+          </button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="tip-card">
+            <i data-lucide="sparkles"></i>
+            <div>
+              <strong>Set it. Forget it.</strong>
+              <p>We will do the watching.</p>
+            </div>
+          </div>
+          <button class="profile-chip" id="profileButton" type="button">
+            <span class="avatar" id="avatarInitial">AR</span
+            ><span class="profile-copy"
+              ><strong id="profileName">Alex Rivera</strong
+              ><small id="profileEmail">alex@vigilo.app</small></span
+            ><i data-lucide="more-horizontal"></i>
+          </button>
+          <div
+            class="profile-menu"
+            id="profileMenu"
+            aria-label="Profile settings"
+          >
+            <p class="profile-menu-label">Profile settings</p>
+            <button class="logout-button" id="logoutButton" type="button">
+              <i data-lucide="log-out"></i><span>Log out</span>
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="mobile-brand"><span class="brand-dot"></span> vigilo</div>
+          <div class="topbar-actions">
+            <button
+              class="icon-button"
+              id="notificationsButton"
+              aria-label="Notifications"
+              type="button"
+            >
+              <i data-lucide="bell"></i
+              ><span class="notification-dot"></span></button
+            ><button class="avatar small-avatar" id="topAvatar" type="button">
+              AR
+            </button>
+          </div>
+        </header>
+        <div class="content-wrap">
+          <section class="welcome-row">
+            <div>
+              <p class="eyebrow accent-label">Saturday, August 30, 2026</p>
+              <h1>Keep an eye on<br /><em>what matters.</em></h1>
+            </div>
+            <div class="status-pill">
+              <span class="pulse"></span> All systems watching
+            </div>
+          </section>
+
+          <section class="monitor-panel" aria-labelledby="monitor-title">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">New watch</p>
+                <h2 id="monitor-title">What are we watching today?</h2>
+              </div>
+              <div class="step-note"><span>01</span> of 01</div>
+            </div>
+            <form id="trackForm" class="track-form">
+              <label class="field wide-field"
+                ><span>Product link</span>
+                <div class="input-wrap">
+                  <i data-lucide="link-2"></i
+                  ><input
+                    id="productUrl"
+                    type="url"
+                    placeholder="Paste a product URL"
+                    required
+                  />
+                </div>
+                <small class="field-hint" id="urlHint"
+                  >We will check the marketplace automatically</small
+                ></label
+              >
+              <label class="field currency-field"
+                ><span>Currency</span>
+                <div class="input-wrap select-wrap">
+                  <i data-lucide="coins"></i>
+                  <select id="currencySelect" aria-label="Currency">
+                    <option value="USD">USD - US Dollar</option>
+                    <option value="EUR">EUR - Euro</option>
+                    <option value="GBP">GBP - Pound Sterling</option>
+                    <option value="INR">INR - Indian Rupee</option>
+                    <option value="JPY">JPY - Japanese Yen</option>
+                    <option value="CAD">CAD - Canadian Dollar</option>
+                    <option value="AUD">AUD - Australian Dollar</option>
+                  </select>
+                </div>
+                <small class="field-hint"
+                  >Choose your price currency</small
+                ></label
+              >
+              <label class="field price-field"
+                ><span>Alert me at</span>
+                <div class="input-wrap price-input">
+                  <span class="currency" id="currencySymbol">$</span
+                  ><input
+                    id="targetPrice"
+                    type="number"
+                    min="1"
+                    step="0.01"
+                    placeholder="0.00"
+                    required
+                  />
+                </div>
+                <small class="field-hint" id="currencyHint"
+                  >Target price in US Dollar</small
+                ></label
+              >
+              <button class="watch-button" type="submit">
+                <span>Start watching</span><i data-lucide="arrow-up-right"></i>
+              </button>
+            </form>
+          </section>
+
+          <section class="stats-grid" aria-label="Watchlist summary">
+            <div class="stat-block">
+              <span class="stat-icon coral"><i data-lucide="eye"></i></span>
+              <div>
+                <strong id="activeCount">03</strong><span>Active watches</span>
+              </div>
+            </div>
+            <div class="stat-block">
+              <span class="stat-icon lime"
+                ><i data-lucide="trending-down"></i
+              ></span>
+              <div>
+                <strong id="savingsValue">$184.20</strong
+                ><span>Potential savings</span>
+              </div>
+            </div>
+            <div class="stat-block">
+              <span class="stat-icon blue"><i data-lucide="clock-3"></i></span>
+              <div><strong>Every 6 hrs</strong><span>Price checks</span></div>
+            </div>
+          </section>
+
+          <section class="watches-section">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Your radar</p>
+                <h2>Active watches</h2>
+              </div>
+              <button class="text-button" id="sortButton" type="button">
+                Recently added <i data-lucide="chevrons-up-down"></i>
+              </button>
+            </div>
+            <div class="watch-list" id="watchList"></div>
+          </section>
+          <footer class="footer-note">
+            <span class="footer-mark">v</span
+            ><span>Vigilo watches quietly, so you can shop confidently.</span
+            ><span class="footer-status"
+              ><span class="pulse"></span> Monitoring live</span
+            >
+          </footer>
+        </div>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status">
+      <i data-lucide="check-circle-2"></i
+      ><span id="toastMessage">Watch added to your radar.</span>
+    </div>
+    <div class="auth-overlay" id="authOverlay">
+      <div class="auth-visual">
+        <div class="auth-brand"><span class="brand-dot"></span> vigilo</div>
+        <div class="visual-copy">
+          <p class="eyebrow">Price clarity</p>
+          <h1>Good deals<br /><em>take time.</em></h1>
+          <p>Vigilo gives you the patience to wait for the right moment.</p>
+        </div>
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="visual-footer">
+          <span>01 / 03</span><span>Watch smarter</span>
+        </div>
+      </div>
+      <div class="auth-card">
+        <div class="auth-card-top">
+          <span class="eyebrow">Welcome to your radar</span
+          ><span class="secure-note"
+            ><i data-lucide="shield-check"></i> Private & secure</span
+          >
+        </div>
+        <h2 id="authTitle">Sign in to Vigilo</h2>
+        <p class="auth-subtitle" id="authSubtitle">
+          Your watchlist is waiting.
+        </p>
+        <div class="auth-tabs">
+          <button class="auth-tab active" data-mode="login" type="button">
+            Log in</button
+          ><button class="auth-tab" data-mode="signup" type="button">
+            Create account
+          </button>
+        </div>
+        <form id="authForm">
+          <label class="field auth-name"
+            ><span>Username</span>
+            <div class="input-wrap">
+              <i data-lucide="user-round"></i
+              ><input
+                id="username"
+                type="text"
+                placeholder="Your username"
+                required
+              /></div></label
+          ><label class="field"
+            ><span>Gmail ID</span>
+            <div class="input-wrap">
+              <i data-lucide="mail"></i
+              ><input
+                id="email"
+                type="email"
+                placeholder="you@gmail.com"
+                required
+              /></div></label
+          ><label class="field"
+            ><span>Password</span>
+            <div class="input-wrap">
+              <i data-lucide="lock-keyhole"></i
+              ><input
+                id="password"
+                type="password"
+                placeholder="At least 8 characters"
+                minlength="8"
+                required
+              /><button
+                class="password-toggle"
+                type="button"
+                aria-label="Show password"
+              >
+                <i data-lucide="eye"></i>
+              </button></div></label
+          ><button class="auth-submit" type="submit">
+            <span id="authButtonText">Enter my radar</span
+            ><i data-lucide="arrow-right"></i>
+          </button>
+        </form>
+        <p class="terms">
+          By continuing, you agree to Vigilo's <a href="#">terms</a> and
+          <a href="#">privacy policy</a>.
+        </p>
+        <div class="auth-demo-note">
+          <i data-lucide="info"></i
+          ><span>Demo mode: your details stay in this browser.</span>
+        </div>
+      </div>
+    </div>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
